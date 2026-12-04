@@ -1,25 +1,36 @@
 name: Build DonutHomes
+
 on:
   push:
   workflow_dispatch:
+
 permissions:
   contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Extract plugin source
+        run: unzip -q DonutHomes.zip -d build-src
+
       - name: Set up Java 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
           cache: maven
+          cache-dependency-path: build-src/pom.xml
+
       - name: Build plugin
-        run: mvn -B clean package
+        run: mvn -B -f build-src/pom.xml clean package
+
       - name: Upload plugin JAR
         uses: actions/upload-artifact@v4
         with:
           name: DonutHomes
-          path: target/DonutHomes-1.0.0.jar
+          path: build-src/target/DonutHomes-1.0.0.jar
