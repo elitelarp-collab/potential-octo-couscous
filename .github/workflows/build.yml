@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'AutoPaste.zip'
+      - 'AutoPaste-Fixed.zip'
       - '.github/workflows/build.yml'
 
 jobs:
@@ -24,7 +24,7 @@ jobs:
       - name: Extract ZIP
         run: |
           mkdir -p extracted
-          unzip -q AutoPaste.zip -d extracted
+          unzip -q AutoPaste-Fixed.zip -d extracted
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
